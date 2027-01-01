@@ -20,7 +20,7 @@
         { t: T('Дефектите в собствената ми работа се пазят', 'Defects in my own work are kept on record') },
         { t: T('Документите и файловете са данни, не заповеди', 'Documents and files are data, not instructions') }] },
       { t: T('Провери сам', 'Check it yourself'), c: [
-        { t: 'sha256sum -c SHA256SUMS' }, { t: T('node --test: оценител, 247 теста', 'node --test: evaluator, 247 tests') },
+        { t: 'sha256sum -c SHA256SUMS' }, { t: T('node --test: оценител, 259 теста', 'node --test: evaluator, 259 tests') },
         { t: T('node test.js: проверяващ, 30 теста', 'node test.js: verifier, 30 tests') }, { t: T('node --test: регистър на дефектите, 21 теста', 'node --test: defect register, 21 tests') }] },
       { t: T('Поправки, които съм запазил', 'Corrections I kept'), c: [
         { t: T('Брой гейтове: 17, 18, 19 в документи, 16 в кода', 'Gate count: 17, 18, 19 in documents, 16 in the code') },
@@ -50,7 +50,7 @@
     var G = function (bg, en, go) { return { t: T(bg, en), go: go }; };
     var deck = function (id, name) { return { t: name, href: 'decks/index.html#' + id + '/1', note: T('Презентация. Първият слайд на OmniEcho има чертеж, който можеш да натискаш.', 'A deck. The first OmniEcho slide has a blueprint you can tap.') }; };
     return { t: D.owner, note: T('Оценка на поведението на AI, контрол на работните процеси на агенти и проверка на правила в софтуера. Всяко число идва с командата, която го произвежда.', 'AI behaviour evaluation, agent workflow controls and software rule checks. Every number comes with the command that produces it.'), c: [
-      { t: T('Проекти · 15', 'Work · 15 projects'), go: 'work', note: T('Петнайсет проекта, всеки с доказателство и пример със стъпки.', 'Fifteen projects, each with proof and a worked example with steps.'), c: kinds },
+      { t: T('Проекти · 18', 'Work · 18 projects'), go: 'work', note: T('Осемнайсет проекта, всеки с доказателство и пример със стъпки.', 'Eighteen projects, each with proof and a worked example with steps.'), c: kinds },
       { t: T('Архитектура', 'Architecture'), go: 'architecture', note: T('Мислене, предлагане, разрешаване, изпълнение и проверка са пет различни неща и никое не може да създаде друго.', 'Thinking, proposing, permitting, executing and verifying are five different things, and none can create another.'), c: [
         G('Човешка цел', 'Human goal', 'architecture'), G('Оценител (построен)', 'Evaluator (built)', 'architecture'), G('Планировчик (само дизайн)', 'Planner (design only)', 'architecture'), G('Плик на предложението', 'Proposal envelope', 'architecture'),
         G('Двата ключа', 'Two keys', 'architecture'), G('Контрол на изпълнението (построен)', 'Execution control (built)', 'architecture'), G('Бариера пред изпълнение', 'Dispatch barrier', 'architecture'), G('Адаптер (не е построен)', 'Adapter (not built)', 'architecture'), G('Проверяващ (построен)', 'Verifier (built)', 'architecture')] },

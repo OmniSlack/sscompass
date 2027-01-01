@@ -19,7 +19,7 @@ window.SSC = {
 
     { id: 'ai-proposal-evaluator', tags: ['evaluation'], chips: ['JavaScript', 'Node.js', { bg: 'без зависимости', en: 'zero dependencies' }],
       summary: { bg: 'Решава дали едно предложение на AI може да продължи: CLEAR, HOLD (чака човек или повече информация) или STOP. При липсваща информация отказва.', en: 'Decides whether one AI proposal may go ahead: CLEAR, HOLD (waits for a human or more information) or STOP. It fails closed on missing information.' },
-      proof: { bg: '247 от 247 теста, повторени на 2026-10-26. При премахване на всеки от 14-те гейта в core.js се променя поне един случай. Инвариантът на гейт 14 е проверен до дълбочина 5: 37 448 последователности, 0 нарушения.', en: '247 of 247 tests, reproduced on 2026-10-26. Removing any of the 14 gates in core.js changes at least one case. The Gate 14 invariant was checked to depth 5: 37,448 sequences, 0 violations.' },
+      proof: { bg: '259 от 259 теста, повторени на 2026-10-26. При премахване на всеки от 14-те гейта в core.js се променя поне един случай. Инвариантът на гейт 14 е проверен до дълбочина 5: 37 448 последователности, 0 нарушения.', en: '259 of 259 tests, reproduced on 2026-10-26. Removing any of the 14 gates in core.js changes at least one case. The Gate 14 invariant was checked to depth 5: 37,448 sequences, 0 violations.' },
       points: [
         { bg: '16 гейта могат да откажат. STOP е окончателно: никой следващ гейт не може да го смали.', en: '16 gates can refuse. STOP is terminal: no later gate can lower it.' },
         { bg: 'Ръчно написано {decision: "CLEAR"} не може да вземе заключването на действието. Само присъда, издадена от този оценител.', en: 'A hand-written {decision: "CLEAR"} cannot take the action lock. Only a verdict this evaluator issued can.' }],
@@ -39,7 +39,7 @@ window.SSC = {
 
     { id: 'batch-file-gateway', tags: ['control'], chips: ['Python'],
       summary: { bg: 'Преминава всеки файл от входна папка през охрана и или записва почистено копие, или го отказва, с един одитен ред на файл. Така DLP проверката не може да се заобиколи с невидими знаци.', en: 'Passes every file of an input folder through a guard and either writes a sanitized copy or refuses it, with one audit line per file. A DLP check cannot be bypassed with invisible characters.' },
-      proof: { bg: '15 теста. Ключ, разцепен с нулеширинни знаци, се блокира. При двама писатели печели точно един.', en: '15 tests. A key split by zero-width characters is blocked. With concurrent writers exactly one wins.' },
+      proof: { bg: '18 теста. Ключ, разцепен с нулеширинни знаци, се блокира. При двама писатели печели точно един.', en: '18 tests. A key split by zero-width characters is blocked. With concurrent writers exactly one wins.' },
       points: [{ bg: 'Никаква тайна не стига до одитния дневник, обобщението или stderr по никой от пътищата на провал.', en: 'No secret reaches the audit log, the summary or stderr on any failure path.' }],
       limits: { bg: 'Реалната охрана не е предоставена: резултатите са срещу заместител. Публикуването на изхода и одитният запис не са една транзакция.', en: 'The real guard is not supplied: results are against a stub. Publishing the output and appending the audit are not one transaction.' } },
 
@@ -101,7 +101,25 @@ window.SSC = {
       summary: { bg: 'Измерва върху конкретни примери разликата, за която пита P срещу NP: как расте цената на намирането на отговор спрямо цената на проверката му. Не се опитва да реши P срещу NP.', en: 'Measures, on concrete instances, the gap that P versus NP asks about: how the cost of finding an answer grows compared with the cost of checking one. It does not try to resolve P versus NP.' },
       proof: { bg: '6 теста. Изчерпването е точно 2^n·(n+1) за n от 4 до 16; проверката е най-много n+1 стъпки. При n=8 е 2 304 стъпки, при n=22 е 96 468 992.', en: '6 tests. Exhaustion is exactly 2^n·(n+1) for n from 4 to 16; checking is at most n+1 steps. At n=8 it is 2,304 steps, at n=22 it is 96,468,992.' },
       points: [{ bg: 'Първото попадение не е монотонно: n=12 дава 13 572, а n=14 дава 3 915.', en: 'First-hit steps are not monotone: n=12 gives 13,572 while n=14 gives 3,915.' }],
-      limits: { bg: 'Не може да реши P срещу NP. Кривата е на пълното изчерпване, не на самата задача.', en: 'It cannot resolve P versus NP. The curve is that of exhaustion, not of the problem.' } }
+      limits: { bg: 'Не може да реши P срещу NP. Кривата е на пълното изчерпване, не на самата задача.', en: 'It cannot resolve P versus NP. The curve is that of exhaustion, not of the problem.' } },
+
+    { id: 'ai-agent-skills', tags: ['research'], chips: ['Markdown'],
+      summary: { bg: 'Five Claude Code skills, each made from a recorded agent error: confidence on every claim, a counted scope section in every report, two causes for every empty result, two labels on every number, no "matches the original" without searched edges', en: 'Five Claude Code skills, each made from a recorded agent error: confidence on every claim, a counted scope section in every report, two causes for every empty result, two labels on every number, no "matches the original" without searched edges' },
+      proof: { bg: '28 tests; blind with/without probe (30 runs, rubric locked before the runs): effect shown for 1 skill of 5, the other 4 tasks at ceiling — stated in the folder', en: '28 tests; blind with/without probe (30 runs, rubric locked before the runs): effect shown for 1 skill of 5, the other 4 tasks at ceiling — stated in the folder' },
+      points: [],
+      limits: { bg: 'The evidence that a skill changes a model\'s behaviour is narrow.', en: 'The evidence that a skill changes a model\'s behaviour is narrow.' } },
+
+    { id: 'dual-pass-reading-probe', tags: ['research'], chips: ['Python'],
+      summary: { bg: 'Does a second, independent pass in reverse order, with checkpoints in the middle and at the end, catch what one pass misses? 20 passes over 2000 synthetic log lines with 20 planted exceedances, plan hashed before the runs', en: 'Does a second, independent pass in reverse order, with checkpoints in the middle and at the end, catch what one pass misses? 20 passes over 2000 synthetic log lines with 20 planted exceedances, plan hashed before the runs' },
+      proof: { bg: 'every pass 20/20, 0 false positives: a ceiling, so no difference can be shown on this material; harder material is the next step', en: 'every pass 20/20, 0 false positives: a ceiling, so no difference can be shown on this material; harder material is the next step' },
+      points: [],
+      limits: { bg: 'One model, one kind of synthetic material, n = 5 per pass type. At a ceiling, no comparison between the conditions is possible.', en: 'One model, one kind of synthetic material, n = 5 per pass type. At a ceiling, no comparison between the conditions is possible.' } },
+
+    { id: 'validation-vs-authority', tags: ['control'], chips: ['Python'],
+      summary: { bg: 'A check that passed is not a permission: a validator with no word for "execute", an executor that accepts only a single-use ticket bound to the exact action, a gate that keeps two conflicting digests in conflict until the real file is measured', en: 'A check that passed is not a permission: a validator with no word for "execute", an executor that accepts only a single-use ticket bound to the exact action, a gate that keeps two conflicting digests in conflict until the real file is measured' },
+      proof: { bg: '90 tests (the count the original package reported); v2 vs v3 probe: all 10 audited v2 defects reproduced in v2 and closed in v3', en: '90 tests (the count the original package reported); v2 vs v3 probe: all 10 audited v2 defects reproduced in v2 and closed in v3' },
+      points: [],
+      limits: { bg: 'One permit can mint many tickets. Each ticket works once, but the HumanPermit behind it can be used again until it expires.', en: 'One permit can mint many tickets. Each ticket works once, but the HumanPermit behind it can be used again until it expires.' } }
   ],
 
   /* Филтри за проектите */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SS Compass · OmniEcho · Мартин Урумов</title>
-<meta name="description" content="Мартин Урумов / Martin Urumov: оценка на поведението на AI, контрол на работните процеси на агенти и проверка на правила в софтуера. Петнайсет проекта с доказателства, които могат да се повторят.">
+<meta name="description" content="Мартин Урумов / Martin Urumov: оценка на поведението на AI, контрол на работните процеси на агенти и проверка на правила в софтуера. Осемнайсет проекта с доказателства, които могат да се повторят.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -40,10 +40,10 @@
 <main id="top">
   <div class="wrap panels">
 
-    <section class="s panel hero" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+    <section class="s panel hero" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1"><a id="home"></a>
       <div class="mono kicker" data-en="AI behaviour evaluation · agent workflow controls · software rule checks">Оценка на поведението на AI · контрол на работните процеси на агенти · проверка на правила в софтуера</div>
       <h1 class="hname"><span data-en="AI Governance">AI Governance</span></h1>
-      <p class="hlead" data-en="Fifteen projects that check what AI agents do before their work is accepted. Each one ends with evidence you can re-run, and with a list of what it does not prove.">Петнайсет проекта, които проверяват какво правят AI агентите, преди работата им да бъде приета. Всеки завършва с доказателство, което можеш да повториш, и със списък на това, което не доказва.</p>
+      <p class="hlead" data-en="Eighteen projects that check what AI agents do before their work is accepted. Each one ends with evidence you can re-run, and with a list of what it does not prove.">Осемнайсет проекта, които проверяват какво правят AI агентите, преди работата им да бъде приета. Всеки завършва с доказателство, което можеш да повториш, и със списък на това, което не доказва.</p>
 
       <ol class="hflow" aria-label="Как минава една работа на AI агент" data-en-aria="How a piece of AI agent work passes through">
         <li><i>1</i><b data-en="An AI agent proposes">AI агент предлага</b><span data-en="It wants to do something: write code, state a fact, change a file.">Иска да направи нещо: да напише код, да твърди факт, да промени файл.</span></li>
@@ -93,9 +93,9 @@
       </details>
     </section>
 
-    <section class="s panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabindex="-1" hidden>
+    <section class="s panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabindex="-1" hidden><a id="work"></a>
       <div class="mono">// <span data-en="work">проекти</span></div>
-      <h2 data-en="Fifteen projects, each with its evidence">Петнайсет проекта, всеки с доказателствата си</h2>
+      <h2 data-en="Eighteen projects, each with its evidence">Осемнайсет проекта, всеки с доказателствата си</h2>
       <p class="lead" data-en="One folder in the repository is one project. Every number comes with the command that produces it. Open a project for the proof, what it does not prove, and the link to its folder.">Една папка в хранилището е един проект. Всяко число идва с командата, която го произвежда. Отвори проект за доказателството, за това какво не доказва и за връзката към папката му.</p>
       <div class="viewtoggle" id="work-view" role="group" aria-label="Изглед" data-en-aria="View"></div>
       <div class="filters" id="filters" role="group" aria-label="Филтър на проектите" data-en-aria="Project filter"></div>
@@ -159,7 +159,7 @@
         </svg>
         <ol class="steps mobile">
           <li><b data-en="1 · HUMAN GOAL">1 · ЦЕЛ</b><span data-en="A person decides what is wanted.">Човек решава какво се иска.</span></li>
-          <li><b data-en="2 · EVALUATOR (built, 247 tests)">2 · ОЦЕНИТЕЛ (построен, 247 теста)</b><span data-en="Checks submitted evidence, labels and conditions against set rules, and returns CLEAR, HOLD or STOP. It judges the form of what is submitted, not whether it is true.">Проверява подадени доказателства, обозначения и условия по зададени правила и връща CLEAR, HOLD или STOP. Оценява формата на подаденото, не истинността му.</span></li>
+          <li><b data-en="2 · EVALUATOR (built, 259 tests)">2 · ОЦЕНИТЕЛ (построен, 259 теста)</b><span data-en="Checks submitted evidence, labels and conditions against set rules, and returns CLEAR, HOLD or STOP. It judges the form of what is submitted, not whether it is true.">Проверява подадени доказателства, обозначения и условия по зададени правила и връща CLEAR, HOLD или STOP. Оценява формата на подаденото, не истинността му.</span></li>
           <li><b data-en="3 · PLANNER (design only)">3 · ПЛАНИРОВЧИК (само дизайн)</b><span data-en="Would generate options, compare and rank them, and propose the smallest testable step. Not built.">Би генерирал варианти, би ги сравнявал и подреждал и би предлагал най-малката проверима стъпка. Не е построен.</span></li>
           <li><b data-en="4 · PROPOSAL ENVELOPE (built, in-process)">4 · ПЛИК НА ПРЕДЛОЖЕНИЕТО (построен, в процес)</b><span data-en="The exact, immutable, hashed description of the action.">Точното, неизменяемо описание на действието, с хеш.</span></li>
           <li><b data-en="5 · TWO KEYS MEET">5 · ДВАТА КЛЮЧА СЕ СРЕЩАТ</b><span data-en="CLEAR for this exact envelope and a human permit for it, and the gate is open.">CLEAR за точно този плик и човешко разрешение за него, а гейтът е отворен.</span></li>
@@ -199,7 +199,7 @@
       <div class="tablewrap"><table class="tbl">
         <thead><tr><th data-en="Part">Част</th><th data-en="Status">Състояние</th><th data-en="Folder">Папка</th></tr></thead>
         <tbody>
-          <tr><td data-en="Evaluator">Оценител</td><td data-en="implemented, 247 tests">построен, 247 теста</td><td class="k">ai-proposal-evaluator</td></tr>
+          <tr><td data-en="Evaluator">Оценител</td><td data-en="implemented, 259 tests">построен, 259 теста</td><td class="k">ai-proposal-evaluator</td></tr>
           <tr><td data-en="Planner">Планировчик</td><td class="warn" data-en="design only">само дизайн</td><td>—</td></tr>
           <tr><td data-en="Proposal envelope check">Проверка на плика</td><td data-en="implemented, in-process">построена, в процес</td><td class="k">agent-action-verifier</td></tr>
           <tr><td data-en="Permit, claim, dispatch barrier, gate states, reconciler">Разрешение, искане, бариера, състояния на гейта, съгласувател</td><td data-en="implemented, PostgreSQL-enforced">построени, налагани от PostgreSQL</td><td class="k">agent-execution-control</td></tr>
@@ -302,7 +302,7 @@
       <p class="note" data-en="The diagram shows how the parts connect, not which of them are built and tested.">Схемата показва как се свързват частите, не кое от тях е построено и тествано.</p>
     </section>
 
-    <section class="s panel" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" tabindex="-1" hidden>
+    <section class="s panel" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" tabindex="-1" hidden><a id="demo"></a>
       <div class="mono">// <span data-en="how it works">как работи</span></div>
       <h2 data-en="Step through the projects">Мини през проектите стъпка по стъпка</h2>
       <p class="lead" data-en="Pick a project and a scenario, then press Play or step through it. Each scenario shows where a proposal passes, holds or stops, and why.">Избери проект и сценарий, после натисни Пусни или мини стъпка по стъпка. Всеки сценарий показва къде едно предложение минава, задържа се или спира, и защо.</p>
@@ -398,7 +398,7 @@
       <h3 class="sh" data-en="Check it yourself">Провери сам</h3>
       <p class="plain" data-en="Every file in the portfolio repository is listed with its SHA-256. Each project README gives the command for its numbers.">Всеки файл в хранилището на портфолиото е в списък със своя SHA-256. README на всеки проект дава командата за числата му.</p>
       <pre class="code"><code>sha256sum -c SHA256SUMS
-cd ai-proposal-evaluator &amp;&amp; node --test        # 247 tests
+cd ai-proposal-evaluator &amp;&amp; node --test        # 259 tests
 cd agent-action-verifier &amp;&amp; node test.js       # 30 tests
 cd defect-register       &amp;&amp; node --test        # 21 tests</code></pre>
       <p class="note" data-en="Node 20 or newer. Some Python tests call python3, which a plain Windows install may lack.">Node 20 или по-нов. Някои Python тестове викат python3, който обикновена инсталация на Windows може да няма.</p>
@@ -427,7 +427,7 @@ cd defect-register       &amp;&amp; node --test        # 21 tests</code></pre>
       <div id="patch-root"></div>
     </section>
 
-    <section class="s panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1" hidden>
+    <section class="s panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1" hidden><a id="about"></a>
       <div class="mono">// <span data-en="about">за мен</span></div>
       <h2 data-en="Who I am">Кой съм аз</h2>
       <p class="lead" data-en="AI workflow and agent reliability · QA automation · technical support. Open to remote and international roles.">AI работни процеси и надеждност на агенти · QA автоматизация · техническа поддръжка. Отворен към отдалечена и международна работа.</p>
@@ -460,7 +460,7 @@ cd defect-register       &amp;&amp; node --test        # 21 tests</code></pre>
   </div>
 </main>
 
-<dialog id="dlg" aria-labelledby="dlg-title">
+<dialog id="dlg" aria-labelledby="dlg-title" aria-modal="true">
   <button class="close" id="dlg-close" aria-label="Затвори" data-en-aria="Close">×</button>
   <div id="dlg-body"></div>
 </dialog>
@@ -469,7 +469,7 @@ cd defect-register       &amp;&amp; node --test        # 21 tests</code></pre>
   <div class="wrap foot">
     <div class="foot-name">Мартин Урумов · Martin Urumov · <span id="year"></span></div>
     <nav class="foot-contacts" aria-label="Контакти" data-en-aria="Contacts">
-      <a class="pill cv" id="cv-link" href="cv/Martin_Urumov_CV.pdf" target="_blank" rel="noopener noreferrer"><span class="n" data-en="CV">CV</span> <small id="cv-note">PDF · EN</small></a>
+      <a class="pill cv" id="cv-link" href="cv/Martin_Urumov_CV.pdf" target="_blank" rel="noopener noreferrer"><span class="n" data-en="CV">CV</span> <small id="cv-note">PDF · BG</small></a>
       <span class="socials" id="socials"></span>
       <a class="pill" id="notification-control" href="https://chatgpt.com/space/page_1411022b6a048191a0bc93d674c992ec" target="_blank" rel="noopener noreferrer"><span data-en="Notification Control">Контрол на известията</span></a>
     </nav>
