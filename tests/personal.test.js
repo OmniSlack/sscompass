@@ -193,9 +193,9 @@ test('personal data never appears on the public tabs, even while the vault is op
   const p = await openApp(); await section(p, 'progress'); assert.match(text(p), /NomNom/);
   for (const t of ['work', 'architecture', 'method', 'about']) { p.click($(p, 'tab-' + t)); assert.ok(!/NomNom/.test($(p, 'panel-' + t).textContent), t); }
 });
-test('the public Work tab lists the fifteen portfolio projects while the unfinished sits in the vault', async () => {
+test('the public Work tab lists the eighteen portfolio projects while the unfinished sits in the vault', async () => {
   const p = await openApp(); p.click($(p, 'tab-work')); const names = [...p.doc.querySelectorAll('#panel-work .proj h3')].map((h) => h.textContent);
-  assert.equal(names.length, 15); assert.ok(!names.includes('NomNom')); assert.equal(names[0], 'agent-execution-control');
+  assert.equal(names.length, 18); assert.ok(!names.includes('NomNom')); assert.equal(names[0], 'agent-execution-control');
 });
 test('menu sections can be reached by the hash', async () => {
   const p = page({ hash: '#personal/notes' }); await until(() => $(p, 'p-form')); assert.equal(p.w.SSCPersonal.section(), 'notes');

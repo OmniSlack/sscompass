@@ -19,7 +19,7 @@
   function tx(v) { return v && typeof v === 'object' ? (v[lang] != null ? v[lang] : v.bg) : (v == null ? '' : v); }
   var UI = {
     title: { bg: 'SS Compass · OmniEcho · Мартин Урумов', en: 'SS Compass · OmniEcho · Martin Urumov' },
-    desc: { bg: 'Мартин Урумов / Martin Urumov: оценка на поведението на AI, контрол на работните процеси на агенти и проверка на правила в софтуера. Петнайсет проекта с доказателства, които могат да се повторят.', en: 'Martin Urumov / Мартин Урумов: AI behaviour evaluation, agent workflow controls and software rule checks. Fifteen projects with evidence you can re-run.' },
+    desc: { bg: 'Мартин Урумов / Martin Urumov: оценка на поведението на AI, контрол на работните процеси на агенти и проверка на правила в софтуера. Осемнайсет проекта с доказателства, които могат да се повторят.', en: 'Martin Urumov / Мартин Урумов: AI behaviour evaluation, agent workflow controls and software rule checks. Eighteen projects with evidence you can re-run.' },
     proof: { bg: 'Доказателство', en: 'Proof' }, limits: { bg: 'Какво не доказва', en: 'What it does not prove' }, why: { bg: 'Какво прави', en: 'What it does' },
     points: { bg: 'Ключови неща', en: 'Key points' }, folder: { bg: 'Папка в хранилището', en: 'Folder in the repository' },
     more: { bg: 'Отвори', en: 'Open' }, open: { bg: 'Отвори →', en: 'Open →' }, profile: { bg: 'профил', en: 'profile' },
@@ -79,6 +79,7 @@
     var b = openProject && document.querySelector('.more[data-p="' + openProject + '"]'); if (b) b.focus();
   }
   $('dlg-close').addEventListener('click', closeDlg);
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDlg(); });
   dlg.addEventListener('click', function (e) {
     if (e.target !== dlg) return;
     var r = dlg.getBoundingClientRect();     // клик в падинга на прозореца не затваря; само върху фона
