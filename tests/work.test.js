@@ -13,7 +13,7 @@ test('the page starts without script errors', () => { assert.deepEqual(page().er
 test('the footer shows the current year', () => { assert.equal(page().doc.getElementById('year').textContent, String(new Date().getFullYear())); });
 
 /* ---------- cards and filters ---------- */
-test('fifteen project cards are rendered, named after their folders', () => {
+test('eighteen project cards are rendered, named after their folders', () => {
   const p = page(); const names = [...p.doc.querySelectorAll('#projects-grid .proj h3')].map((h) => h.textContent); assert.deepEqual(names, Array.from(D.projects, (x) => x.id));
 });
 test('each card shows chips, a summary and its proof line', () => {
@@ -25,8 +25,8 @@ for (const k of ['all', 'control', 'evaluation', 'simulation', 'research']) {
     assert.equal(p.doc.querySelector(`[data-f=${k}]`).getAttribute('aria-pressed'), 'true'); assert.equal(p.doc.querySelectorAll('#filters [aria-pressed=true]').length, 1);
   });
 }
-test('the five agent-control projects are grouped together', () => {
-  const p = page(); p.click(p.doc.querySelector('[data-f=control]')); assert.deepEqual([...p.doc.querySelectorAll('#projects-grid h3')].map((h) => h.textContent), ['agent-execution-control', 'agent-action-verifier', 'payload-policy-validator', 'batch-file-gateway', 'status-flow-validator']);
+test('the six agent-control projects are grouped together', () => {
+  const p = page(); p.click(p.doc.querySelector('[data-f=control]')); assert.deepEqual([...p.doc.querySelectorAll('#projects-grid h3')].map((h) => h.textContent), ['agent-execution-control', 'agent-action-verifier', 'payload-policy-validator', 'batch-file-gateway', 'status-flow-validator', 'validation-vs-authority']);
 });
 test('filter buttons keep the same element when pressed (keyboard focus is not lost)', () => {
   const p = page(); const b = p.doc.querySelector('[data-f=simulation]'); p.click(b); assert.ok(b.isConnected); assert.equal(p.doc.querySelector('[data-f=simulation]'), b);
@@ -72,7 +72,7 @@ test('Bulgarian browsers get Bulgarian, others English, and a stored choice wins
 });
 test('the language switch updates the page language, title, description, buttons and storage', () => {
   const p = page({ lang: 'bg-BG' }); p.click(p.doc.querySelector('#lang [data-lang=en]')); assert.equal(p.doc.documentElement.lang, 'en');
-  assert.equal(p.doc.title, 'SS Compass · OmniEcho · Martin Urumov'); assert.match(p.doc.querySelector('meta[name=description]').content, /Fifteen projects/);
+  assert.equal(p.doc.title, 'SS Compass · OmniEcho · Martin Urumov'); assert.match(p.doc.querySelector('meta[name=description]').content, /Eighteen projects/);
   assert.equal(p.w.localStorage.getItem('ssc-lang'), 'en'); assert.equal(p.doc.querySelector('#lang [data-lang=en]').getAttribute('aria-pressed'), 'true');
   p.w.SSCApp.setLang('bg'); assert.equal(p.doc.title, 'SS Compass · OmniEcho · Мартин Урумов');
 });
@@ -204,7 +204,7 @@ test('ai: with reduced motion the core stays still even on the tab', () => {
 
 /* --- public mind maps --- */
 const vis = (p, sel) => p.doc.querySelectorAll(sel + ' .mm-n:not(.leaving)');
-test('map: the Work tab can switch from the list to a map of the fifteen projects by kind', () => {
+test('map: the Work tab can switch from the list to a map of the eighteen projects by kind', () => {
   const p = page(); p.click(p.doc.querySelector('#work-view [data-v=map]')); assert.ok(!p.doc.getElementById('work-map').hidden); assert.ok(p.doc.getElementById('projects-grid').hidden);
   p.doc.querySelector('#work-map .mm-b').click();
   const leaves = Array.from(p.doc.querySelectorAll('#work-map .mm-n.d2:not(.leaving) .mm-node'), (n) => n.textContent); for (const id of D.projects.map((x) => x.id)) assert.ok(leaves.includes(id), id);
