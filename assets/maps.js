@@ -1,10 +1,11 @@
-/* Public mind maps: the project map (Work tab) and the method map (Method tab). Built from data the page already has. */
+/* Public mind maps: the project map (Work tab) and the site map (Method tab). Built from data the page already has. */
 (function () {
   'use strict';
   var T = function (bg, en) { return { bg: bg, en: en }; };
-  var lang = 'bg', mmHome = null, mmWork = null, mmMethod = null, view = 'list';
+  var lang = 'bg', mmHome = null, mmWork = null, view = 'list';
   var UI = { list: T('Списък', 'List'), map: T('Карта', 'Map'), view: T('Изглед', 'View') };
   function tx(v) { return typeof v === 'string' ? v : (v[lang] || v.en); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   var METHOD = {
     t: T('Метод', 'Method'), c: [
@@ -69,9 +70,18 @@
     var box = document.getElementById('work-map'); if (!box) return;
     mmWork = window.SSCMindmap.create(box, projectsTree(), { lang: lang, startDepth: 1, onPick: function (n) { if (window.SSCApp && window.SSCApp.openProject) window.SSCApp.openProject(n.id); } });
   }
-  function mountMethod() {
-    var box = document.getElementById('method-map'); if (!box) return;
-    mmMethod = window.SSCMindmap.create(box, METHOD, { lang: lang, startDepth: 1 });
+  function mountMethodDiagram() {
+    var box = document.getElementById('method-diagram'); if (!box) return;
+    box.textContent = '';
+    var root = el('div', 'mmap-root'); root.appendChild(el('span', null, tx(METHOD.t))); box.appendChild(root);
+    var stem = el('div', 'mmap-stem'); stem.setAttribute('aria-hidden', 'true'); box.appendChild(stem);
+    var grid = el('div', 'mmap-grid');
+    METHOD.c.forEach(function (b) {
+      var col = el('div', 'mmap-col'); col.appendChild(el('b', null, tx(b.t)));
+      (b.c || []).slice(0, 3).forEach(function (k) { col.appendChild(el('span', null, tx(k.t))); });
+      grid.appendChild(col);
+    });
+    box.appendChild(grid);
   }
   function toggleUi() {
     var bar = document.getElementById('work-view'); if (!bar) return;
@@ -95,7 +105,7 @@
       lang = l === 'en' ? 'en' : 'bg';
       if (!mmHome) mountHome(); else mmHome.setLang(lang);
       if (!mmWork) mountWork(); else mmWork.setLang(lang);
-      if (!mmMethod) mountMethod(); else mmMethod.setLang(lang);
+      mountMethodDiagram();
       apply();
     },
     method: METHOD, projects: projectsTree
