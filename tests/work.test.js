@@ -222,33 +222,12 @@ test('map: switching back to the list shows the filters and the grid again', () 
   const p = page(); p.click(p.doc.querySelector('#work-view [data-v=map]')); p.click(p.doc.querySelector('#work-view [data-v=list]'));
   assert.ok(!p.doc.getElementById('projects-grid').hidden); assert.ok(!p.doc.getElementById('filters').hidden); assert.ok(p.doc.getElementById('work-map').hidden);
 });
-test('map: the method map has the five branches and follows the language', () => {
-  const p = page(); assert.equal(vis(p, '#method-map').length, 1 + 5);
-  p.w.SSCApp.setLang('bg'); assert.match(p.doc.getElementById('method-map').textContent, /Кой какво е правил/);
-});
-test('map: tapping the arrow opens a branch, and tapping it again closes it with everything inside', () => {
-  const p = page(); const root = '#method-map'; const tg = () => p.doc.querySelector(root + ' .mm-tg[data-path="r.0"]');
-  assert.equal(p.doc.querySelector(root + ' .mm-n[data-path="r.0"]').getAttribute('aria-expanded'), 'false');
-  p.click(tg()); assert.equal(p.doc.querySelector(root + ' .mm-n[data-path="r.0"]').getAttribute('aria-expanded'), 'true'); assert.ok(vis(p, root).length > 6);
-  p.click(p.doc.querySelector(root + ' .mm-tg[data-path="r.0.0"]')); assert.equal(p.doc.querySelector(root + ' .mm-n[data-path="r.0.0"]').getAttribute('aria-expanded'), 'true');
-  p.click(tg()); assert.equal(vis(p, root).length, 6);   // the inner branch is closed too
-  p.click(tg()); assert.equal(p.doc.querySelector(root + ' .mm-n[data-path="r.0.0"]').getAttribute('aria-expanded'), 'false');   // reopening does not bring the old inner state back
-});
-test('map: Close all really closes everything down to the root, and the root can be opened again', () => {
-  const p = page(); const root = '#method-map'; p.doc.querySelectorAll(root + ' .mm-b')[1].click(); assert.equal(vis(p, root).length, 1);
-  p.click(p.doc.querySelector(root + ' .mm-tg[data-path="r"]')); assert.equal(vis(p, root).length, 6);
-});
-test('map: Open all shows every node, and Fit, Zoom in and Zoom out exist as buttons', () => {
-  const p = page(); const root = '#method-map'; p.doc.querySelectorAll(root + ' .mm-b')[0].click(); assert.ok(vis(p, root).length > 25);
-  assert.equal(p.doc.querySelectorAll(root + ' .mm-bar .mm-b').length, 5);
-});
-test('map: zooming with the buttons changes the scale of the canvas, and Fit restores it', () => {
-  const p = page(); const root = '#method-map'; const cv = p.doc.querySelector(root + ' .mm-canvas'); const k = () => +/scale\(([\d.]+)\)/.exec(cv.style.transform)[1];
-  const k0 = k(); p.doc.querySelectorAll(root + ' .mm-bar .mm-b')[4].click(); assert.ok(k() > k0); p.doc.querySelectorAll(root + ' .mm-bar .mm-b')[3].click(); p.doc.querySelectorAll(root + ' .mm-bar .mm-b')[3].click(); assert.ok(k() < k0);
-  p.doc.querySelectorAll(root + ' .mm-bar .mm-b')[2].click(); assert.ok(Math.abs(k() - k0) < 0.4);
-});
-test('map: nodes are placed as soft curves, not boxes inside nested lists', () => {
-  const p = page(); assert.ok(p.doc.querySelector('#method-map svg.mm-links')); assert.equal(p.doc.querySelectorAll('#method-map ul').length, 0); assert.ok(p.doc.querySelectorAll('#method-map path.mm-link').length >= 5);
+test('the method tab shows the method as a diagram with five branches, an accessible label, and follows the language', () => {
+  const p = page(); const d = p.doc.getElementById('method-diagram');
+  assert.ok(d); assert.equal(d.getAttribute('role'), 'group'); assert.ok(d.getAttribute('aria-label'));
+  assert.equal(d.querySelectorAll('.mmap-col').length, 5); assert.ok(!p.doc.getElementById('method-map'));
+  assert.match(d.textContent, /Who did what/); assert.match(d.textContent, /Check it yourself/);
+  p.w.SSCApp.setLang('bg'); assert.match(d.textContent, /Кой какво е правил/); assert.match(d.getAttribute('aria-label'), /Методът като карта/);
 });
 test('home: the home page has the site map; choosing a branch and pressing Open goes to that tab', () => {
   const p = page(); assert.equal(vis(p, '#home-map').length, 1 + 7);
